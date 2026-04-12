@@ -39,9 +39,40 @@
 - 教程：https://open.feishu.cn → 创建应用 → 机器人能力 → 获取凭证
 - 把机器人加入你的目标群，记下群的 chat_id
 
-**选项 B：微信（需要 Cola + ClawBot）**
-- 需要你已经在微信里接入了 Cola 的 ClawBot 频道
-- 不需要额外配置，直接用
+**选项 B：微信（Cola ClawBot）**
+- 需要先把微信接入 Cola，下面有完整步骤
+- 接通之后不需要额外配置，直接用
+
+### 微信 ClawBot 接入步骤
+
+**第一步：确认 Channel 状态**
+
+在终端运行：
+```bash
+cola channel list
+```
+查看 WeChat 状态：
+- `connected` → 已接通，跳过下面步骤
+- `disconnected` / `not configured` → 继续第二步
+
+**第二步：扫码登录**
+
+```bash
+cola channel login wechat --qr-file /tmp/cola-wechat-qr.png
+```
+
+运行后打开 `/tmp/cola-wechat-qr.png`，用微信扫码。
+
+> ⚠️ 二维码有效期约 2 分钟，过期重新运行上面命令
+
+**第三步：验证连接**
+
+再次运行 `cola channel list`，确认 WeChat 显示 `connected`，然后在微信里给 ClawBot 发一条消息测试。
+
+**常见问题：**
+- 扫了没反应 → 检查网络，重启 Cola 再试
+- connected 但不回复 → 确认 Cola 在前台运行
+- 合盖后断联 → 终端运行 `caffeinate -s &` 阻止睡眠
 
 ---
 
